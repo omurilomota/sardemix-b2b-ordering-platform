@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #0c3b2e;
+  --color-forest-deep: #082a21;
+  --color-cream: #fafaf8;
+  --color-cream-dark: #f0efea;
+  --color-mango: #f5a623;
+  --color-coral: #e85d3d;
+  --color-berry: #8e2a5c;
+  --color-mint: #bfe8d4;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+body { background: #fafaf8; color: #0c3b2e; font-family: var(--font-sans); }
+::selection { background: #f5a623; color: #082a21; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+button, a, select, summary { touch-action: manipulation; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button:active:not(:disabled) { transform: scale(0.97); }
