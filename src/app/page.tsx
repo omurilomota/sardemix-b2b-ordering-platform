@@ -102,7 +102,7 @@ export default async function HomePage() {
           <Link href="/catalogo" className="inline-flex items-center gap-1 text-sm font-bold text-coral hover:underline">Catálogo completo <ArrowRight className="h-4 w-4" /></Link>
         </div>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p) => <ProductCard key={p.id} product={p} />)}
+          {featured.map((p, index) => <ProductCard key={p.id} product={p} priority={index < 2} />)}
         </div>
       </section>
 

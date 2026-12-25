@@ -9,7 +9,7 @@ import { formatPrice, availabilityLabel } from "@/lib/catalog-data";
 import { useOrder } from "./OrderProvider";
 import { itemFromVariant } from "@/lib/order";
 
-export function ProductCard({ product }: { product: ProductData }) {
+export function ProductCard({ product, priority = false }: { product: ProductData; priority?: boolean }) {
   const { addItem, toggleFavorite, isFavorite } = useOrder();
   const first = product.variants[0];
   const fav = isFavorite(product.id);
@@ -23,6 +23,7 @@ export function ProductCard({ product }: { product: ProductData }) {
             src={product.imageUrl}
             alt={`Foto ilustrativa de ${product.name}`}
             fill
+            priority={priority}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover"
           />

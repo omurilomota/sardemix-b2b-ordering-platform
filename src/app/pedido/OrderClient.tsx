@@ -54,15 +54,11 @@ export function OrderClient({ whatsapp, deliveryInfo, commercialInfo }: { whatsa
     } catch { /* clipboard indisponível */ }
   }
 
-  if (!ready) {
-    return <p className="mt-10 text-sm text-forest/60" role="status">Carregando seu pedido…</p>;
-  }
-
-  if (items.length === 0) {
+  if (!ready || items.length === 0) {
     return (
       <div className="mt-10 grid place-items-center rounded-xl border border-dashed border-forest/25 bg-white/60 px-6 py-20 text-center">
         <ShoppingBasket className="h-12 w-12 text-forest/25" />
-        <h2 className="mt-4 text-2xl font-bold text-forest">Seu pedido está vazio</h2>
+        <h2 className="mt-4 text-2xl font-bold text-forest">{ready ? "Seu pedido está vazio" : "Carregando seu pedido…"}</h2>
         <p className="mt-2 max-w-sm text-sm text-forest/60">
           Explore o catálogo, escolha sabores e apresentações e adicione os itens para montar seu pedido comercial.
         </p>
