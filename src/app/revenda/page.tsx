@@ -41,7 +41,7 @@ export default async function RevendaPage() {
           <h2 className="text-2xl font-bold text-forest">Linhas atendidas (demonstrativo)</h2>
           <div className="mt-5 flex flex-wrap gap-2">
             {categories.map((c) => (
-              <Link key={c.id} href={`/catalogo?categoria=${c.slug}`} className="rounded-lg bg-cream-dark px-4 py-2 text-sm font-bold text-forest hover:bg-forest hover:text-cream">
+              <Link key={c.id} href={`/catalogo?categoria=${c.slug}`} className="inline-flex min-h-11 items-center rounded-lg bg-cream-dark px-4 py-2 text-sm font-bold text-forest hover:bg-forest hover:text-cream">
                 {c.name}
               </Link>
             ))}

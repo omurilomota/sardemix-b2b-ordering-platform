@@ -38,7 +38,7 @@ export function CatalogClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             type="search"
-            placeholder="Buscar produto ou sabor… (ex.: pistache, picolé)"
+            placeholder="Buscar produto ou sabor…"
             className="w-full rounded-lg border border-forest/20 bg-white py-3 pl-11 pr-4 text-sm font-medium outline-none focus:border-forest"
             aria-label="Buscar produtos"
           />
@@ -78,7 +78,7 @@ export function CatalogClient({
           </p>
           <button
             onClick={() => { setQuery(""); setCategory(""); setAvailability(""); }}
-            className="mt-5 rounded-lg bg-forest px-5 py-2.5 text-sm font-bold text-cream"
+            className="mt-5 min-h-11 rounded-lg bg-forest px-5 py-2.5 text-sm font-bold text-cream"
           >
             Limpar filtros
           </button>

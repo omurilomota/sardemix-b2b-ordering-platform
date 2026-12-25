@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: ProductData }) {
           onClick={() => toggleFavorite(product.id)}
           aria-label={fav ? "Remover dos favoritos" : "Salvar nos favoritos"}
           aria-pressed={fav}
-          className={`absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-lg shadow ${fav ? "bg-coral text-white" : "bg-white/90 text-forest"}`}
+          className={`absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-lg shadow ${fav ? "bg-coral text-white" : "bg-white/90 text-forest"}`}
         >
           <Heart className={`h-4 w-4 ${fav ? "fill-current" : ""}`} />
         </button>

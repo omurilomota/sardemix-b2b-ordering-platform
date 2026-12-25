@@ -80,7 +80,7 @@ export function OrderClient({ whatsapp, deliveryInfo, commercialInfo }: { whatsa
       <div>
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold text-forest">Itens do pedido ({items.length})</h2>
-          <button onClick={clear} className="inline-flex items-center gap-1.5 text-sm font-semibold text-coral hover:underline">
+          <button onClick={clear} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-coral hover:underline">
             <Trash2 className="h-4 w-4" /> Limpar tudo
           </button>
         </div>
@@ -101,7 +101,7 @@ export function OrderClient({ whatsapp, deliveryInfo, commercialInfo }: { whatsa
                         : "Preço sob consulta"}
                     </p>
                   </div>
-                  <button onClick={() => removeItem(key)} className="grid h-9 w-9 place-items-center rounded-lg border border-forest/15 text-coral" aria-label={`Remover ${it.productName} ${it.flavor}`}>
+                  <button onClick={() => removeItem(key)} className="grid h-11 w-11 place-items-center rounded-lg border border-forest/15 text-coral" aria-label={`Remover ${it.productName} ${it.flavor}`}>
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>

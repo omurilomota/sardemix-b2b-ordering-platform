@@ -48,6 +48,7 @@ export function AdminDashboard() {
     setLoading(false);
   }, []);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- carga inicial assíncrona dos dados do painel
   useEffect(() => { load(); }, [load]);
 
   async function logout() {
@@ -154,17 +155,17 @@ export function AdminDashboard() {
             <button
               key={t.id} role="tab" aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`rounded-lg px-4 py-2 text-sm font-bold ${tab === t.id ? "bg-forest text-cream" : "border border-forest/20 bg-white text-forest"}`}
+              className={`min-h-11 rounded-lg px-4 py-2 text-sm font-bold ${tab === t.id ? "bg-forest text-cream" : "border border-forest/20 bg-white text-forest"}`}
             >
               {t.label}
             </button>
           ))}
         </div>
         <div className="flex gap-2">
-          <button onClick={load} className="inline-flex items-center gap-1.5 rounded-lg border border-forest/20 bg-white px-4 py-2 text-sm font-bold text-forest">
+          <button onClick={load} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-forest/20 bg-white px-4 py-2 text-sm font-bold text-forest">
             <RefreshCw className="h-4 w-4" /> Atualizar
           </button>
-          <button onClick={logout} className="inline-flex items-center gap-1.5 rounded-lg bg-coral px-4 py-2 text-sm font-bold text-white">
+          <button onClick={logout} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-coral px-4 py-2 text-sm font-bold text-white">
             <LogOut className="h-4 w-4" /> Sair
           </button>
         </div>
@@ -191,7 +192,7 @@ export function AdminDashboard() {
                 <div><label className={labelCls} htmlFor="p-flavor">Sabor inicial *</label><input id="p-flavor" name="flavor" required className={inputCls} /></div>
                 <div><label className={labelCls} htmlFor="p-pres">Apresentação *</label><input id="p-pres" name="presentation" required className={inputCls} placeholder="Pote 1,5 L" /></div>
               </div>
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 <div><label className={labelCls} htmlFor="p-wv">Peso/Vol.</label><input id="p-wv" name="weightVolume" className={inputCls} /></div>
                 <div><label className={labelCls} htmlFor="p-unit">Unidade</label><input id="p-unit" name="unit" className={inputCls} defaultValue="un" /></div>
                 <div><label className={labelCls} htmlFor="p-min">Mín.</label><input id="p-min" name="minQty" type="number" min={1} defaultValue={1} className={inputCls} /></div>
@@ -219,10 +220,10 @@ export function AdminDashboard() {
                     <p className="font-bold text-forest">{p.name} <span className="text-xs font-normal text-forest/50">/{p.slug}</span></p>
                     <p className="text-xs text-forest/60">{p.variants.length} variação(ões) · {p.featured ? "destaque" : "padrão"} · {p.active ? "ativo" : "inativo"}</p>
                   </div>
-                  <div className="flex gap-2">
-                    <button onClick={() => toggleProduct(p, "featured")} className="rounded-lg border border-forest/20 px-3 py-1.5 text-xs font-bold text-forest">{p.featured ? "Remover destaque" : "Destacar"}</button>
-                    <button onClick={() => toggleProduct(p, "active")} className="rounded-lg border border-forest/20 px-3 py-1.5 text-xs font-bold text-forest">{p.active ? "Desativar" : "Ativar"}</button>
-                    <button onClick={() => deleteProduct(p.id)} className="grid h-8 w-8 place-items-center rounded-lg border border-coral/30 text-coral" aria-label={`Excluir ${p.name}`}><Trash2 className="h-4 w-4" /></button>
+                  <div className="flex flex-wrap gap-2">
+                    <button onClick={() => toggleProduct(p, "featured")} className="min-h-11 rounded-lg border border-forest/20 px-3 py-1.5 text-xs font-bold text-forest">{p.featured ? "Remover destaque" : "Destacar"}</button>
+                    <button onClick={() => toggleProduct(p, "active")} className="min-h-11 rounded-lg border border-forest/20 px-3 py-1.5 text-xs font-bold text-forest">{p.active ? "Desativar" : "Ativar"}</button>
+                    <button onClick={() => deleteProduct(p.id)} className="grid h-11 w-11 place-items-center rounded-lg border border-coral/30 text-coral" aria-label={`Excluir ${p.name}`}><Trash2 className="h-4 w-4" /></button>
                   </div>
                 </div>
                 <ul className="mt-3 space-y-1 text-sm text-forest/70">
@@ -252,7 +253,7 @@ export function AdminDashboard() {
             {categories.map((c) => (
               <li key={c.id} className="flex items-center justify-between rounded-xl border border-forest/10 bg-white p-5">
                 <div><p className="font-bold text-forest">{c.name}</p><p className="text-xs text-forest/60">/{c.slug} · {c.description ?? "—"}</p></div>
-                <button onClick={() => deleteCategory(c.id)} className="grid h-9 w-9 place-items-center rounded-lg border border-coral/30 text-coral" aria-label={`Excluir categoria ${c.name}`}><Trash2 className="h-4 w-4" /></button>
+                <button onClick={() => deleteCategory(c.id)} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-coral/30 text-coral" aria-label={`Excluir categoria ${c.name}`}><Trash2 className="h-4 w-4" /></button>
               </li>
             ))}
           </ul>

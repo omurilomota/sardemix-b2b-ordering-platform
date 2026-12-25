@@ -42,7 +42,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link
             href="/pedido"
-            className="relative inline-flex items-center gap-2 rounded-lg bg-coral px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#d14e30]"
+            className="relative inline-flex min-h-11 items-center gap-2 rounded-lg bg-coral px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#d14e30]"
             aria-label={`Ver pedido, ${count} itens`}
           >
             <ShoppingBasket className="h-4 w-4" />
@@ -54,7 +54,7 @@ export function Header() {
             )}
           </Link>
           <button
-            className="grid h-10 w-10 place-items-center rounded-lg border border-forest/15 text-forest md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-lg border border-forest/15 text-forest md:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             aria-expanded={open}

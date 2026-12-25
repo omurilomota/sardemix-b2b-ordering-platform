@@ -27,6 +27,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem("sardemix_order");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- hidratação única a partir do localStorage
       if (raw) setItems(JSON.parse(raw));
       const fav = localStorage.getItem("sardemix_favorites");
       if (fav) setFavorites(JSON.parse(fav));

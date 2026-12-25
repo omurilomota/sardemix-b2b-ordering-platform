@@ -19,7 +19,7 @@ export function QtySelector({ qty, minQty, packMultiple, unit, onChange }: Props
         <button
           type="button"
           onClick={() => onChange(adjustQty(qty, minQty, packMultiple, -packMultiple || -1))}
-          className="grid h-10 w-10 place-items-center rounded-lg text-forest disabled:opacity-30"
+          className="grid h-11 w-11 place-items-center rounded-lg text-forest disabled:opacity-30"
           disabled={qty <= minQty}
           aria-label="Diminuir quantidade"
         >
@@ -31,7 +31,7 @@ export function QtySelector({ qty, minQty, packMultiple, unit, onChange }: Props
         <button
           type="button"
           onClick={() => onChange(adjustQty(qty, minQty, packMultiple, packMultiple || 1))}
-          className="grid h-10 w-10 place-items-center rounded-lg text-forest"
+          className="grid h-11 w-11 place-items-center rounded-lg text-forest"
           aria-label="Aumentar quantidade"
         >
           <Plus className="h-4 w-4" />
