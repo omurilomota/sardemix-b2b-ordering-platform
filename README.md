@@ -80,3 +80,18 @@ O carrinho é persistido no navegador (`localStorage`) pelo `OrderProvider`.
 - Não há segredos no repositório; use `.env` local ou as variáveis do ambiente de hospedagem.
 - As imagens em `public/fotos/` são ilustrativas e devem ser trocadas pelas fotos reais dos produtos.
 - O painel administrativo usa autenticação por senha única (`ADMIN_PASSWORD`) + cookie HMAC; para uso intenso em produção, considere autenticação por usuário.
+
+## Deploy
+
+O projeto está publicado no Vercel em [sardemix-b2b-ordering-platform.vercel.app](https://sardemix-b2b-ordering-platform.vercel.app).
+
+- Framework: Next.js (detectado automaticamente pelo Vercel).
+- Variáveis de ambiente em produção: `DATABASE_URL`, `ADMIN_PASSWORD`, `ADMIN_SECRET` e, se quiser receber pedidos de verdade, `NEXT_PUBLIC_WHATSAPP_NUMBER`.
+- Enquanto não houver um PostgreSQL conectado, o site abre em modo demonstrativo com o catálogo local; pedidos e o painel `/admin` só persistem com banco.
+- Para ativar o banco: aponte `DATABASE_URL` para um PostgreSQL (Neon, Supabase etc.), rode `npx drizzle-kit push` uma vez e refaça o deploy.
+
+## Próximos passos sugeridos
+
+- Trocar as imagens ilustrativas de `public/fotos/` pelas fotos reais dos produtos.
+- Cadastrar cores, sabores e condições comerciais reais no painel `/admin`.
+- Rodar `npm audit fix` para revisar as 4 vulnerabilidades moderadas reportadas pelo npm.
