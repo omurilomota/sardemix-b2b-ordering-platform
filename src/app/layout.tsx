@@ -3,8 +3,7 @@ import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { OrderProvider } from "@/components/OrderProvider";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { AppShell } from "@/components/AppShell";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -18,9 +17,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="pt-BR" className={sans.variable}>
       <body className="antialiased">
         <OrderProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
+          <AppShell>{children}</AppShell>
         </OrderProvider>
       </body>
     </html>
