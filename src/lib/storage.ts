@@ -2,16 +2,23 @@ import { S3Client, PutObjectCommand, DeleteObjectCommand } from "@aws-sdk/client
 
 export const FOTOS_BUCKET = "fotos";
 
-const endpoint = process.env.AWS_ENDPOINT_URL_S3;
+const endpoint = process.env.AWS_ENDPOINT_URL_S3?.trim();
 
 export function isStorageConfigured(): boolean {
-  return Boolean(endpoint && process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY);
+  return Boolean(endpoint && process.env.AWS_ACCESS_KEY_ID?.trim() && process.env.AWS_SECRET_ACCESS_KEY?.trim());
 }
 
 function client(): S3Client {
   if (!isStorageConfigured()) throw new Error("Armazenamento de fotos não configurado.");
   // Neon Object Storage usa endereçamento path-style e SigV4.
-  return new S3Client({ forcePathStyle: true });
+  return new S3Client({
+    forcePathStyle: true,
+    region: process.env.AWS_REGION?.trim(),
+    credentials: {
+      accessKeyId: process.env.AWS_ACCESS_KEY_ID!.trim(),
+      secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!.trim(),
+    },
+  });
 }
 
 export function publicUrl(key: string): string {
