@@ -35,8 +35,7 @@ export function ProductDetailClient({ product }: { product: ProductData }) {
   return (
     <div className="mt-6 grid gap-10 lg:grid-cols-2">
       <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-cream-dark shadow-sm">
-        <Image src={product.imageUrl} alt={`Foto ilustrativa de ${product.name}`} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-        <span className="absolute bottom-4 left-4 rounded-lg bg-forest/85 px-3 py-1.5 text-xs font-semibold text-cream">Foto ilustrativa</span>
+        <Image src={product.imageUrl} alt={product.name} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
         <button
           onClick={() => toggleFavorite(product.id)}
           aria-pressed={fav}
@@ -119,9 +118,7 @@ export function ProductDetailClient({ product }: { product: ProductData }) {
           </p>
         )}
 
-        <p className="mt-6 text-xs leading-relaxed text-forest/50">
-          Preços e condições são confirmados pela equipe comercial no WhatsApp. Sem cobrança online.
-        </p>
+        <p className="mt-5 text-xs text-forest/50">Preço e condições confirmados no WhatsApp.</p>
       </div>
     </div>
   );

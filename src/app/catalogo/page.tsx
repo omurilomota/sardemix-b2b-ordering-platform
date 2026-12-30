@@ -17,10 +17,7 @@ export default async function CatalogoPage({
       <DemoBanner />
       <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
         <h1 className="text-3xl font-bold text-forest sm:text-4xl">Catálogo</h1>
-        <p className="mt-2 max-w-2xl text-forest/65">
-          Sorvetes em pote, picolés, palitos, massas e açaí para revenda. Busque por produto ou
-          sabor, filtre por categoria e monte seu pedido.
-        </p>
+        <p className="mt-1 text-forest/65">Escolha os produtos e monte seu pedido.</p>
         <Suspense>
           <CatalogClient categories={categories} products={products} initialCategory={sp.categoria ?? ""} />
         </Suspense>

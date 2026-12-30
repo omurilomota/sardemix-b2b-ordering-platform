@@ -21,7 +21,7 @@ export function ProductCard({ product, priority = false }: { product: ProductDat
         <Link href={`/produto/${product.slug}`} aria-label={`Ver ${product.name}`}>
           <Image
             src={product.imageUrl}
-            alt={`Foto ilustrativa de ${product.name}`}
+            alt={product.name}
             fill
             priority={priority}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -48,9 +48,6 @@ export function ProductCard({ product, priority = false }: { product: ProductDat
         <p className="mt-1 text-sm text-forest/60">
           {product.variants.length} {product.variants.length === 1 ? "sabor" : "sabores"}
           {first ? ` · ${first.presentation}` : ""}
-        </p>
-        <p className="text-xs text-forest/60">
-          {first ? `Adição rápida: ${first.flavor}, ${first.minQty} ${first.unit}` : ""}
         </p>
         <div className="mt-3 flex items-center gap-2 text-xs">
           {first && (

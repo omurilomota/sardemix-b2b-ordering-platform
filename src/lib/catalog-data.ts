@@ -64,7 +64,7 @@ const v = (
 export const DEMO_PRODUCTS: ProductData[] = [
   {
     id: 1, name: "Sorvete em Pote Familiar", slug: "sorvete-pote-familiar",
-    description: "Pote familiar para revenda em mercados, padarias e sorveterias. Linha demonstrativa — sabores e apresentações a confirmar com a Sardemix.",
+    description: "Pote familiar para revenda em mercados e sorveterias.",
     imageUrl: "/fotos/pote-familiar.webp", featured: true,
     category: DEMO_CATEGORIES[0],
     variants: [
@@ -76,7 +76,7 @@ export const DEMO_PRODUCTS: ProductData[] = [
   },
   {
     id: 2, name: "Sorvete em Pote Premium", slug: "sorvete-pote-premium",
-    description: "Linha premium em pote maior, para pontos de venda com maior giro. Conteúdo demonstrativo.",
+    description: "Pote maior para pontos de venda com maior giro.",
     imageUrl: "/fotos/pote-premium.webp", featured: true,
     category: DEMO_CATEGORIES[0],
     variants: [
@@ -88,7 +88,7 @@ export const DEMO_PRODUCTS: ProductData[] = [
   },
   {
     id: 3, name: "Picolé de Leite", slug: "picole-de-leite",
-    description: "Picolés cremosos de leite em caixa comercial. Conteúdo demonstrativo.",
+    description: "Picolés cremosos de leite em caixa comercial.",
     imageUrl: "/fotos/picole-leite.webp", featured: true,
     category: DEMO_CATEGORIES[1],
     variants: [
@@ -100,7 +100,7 @@ export const DEMO_PRODUCTS: ProductData[] = [
   },
   {
     id: 4, name: "Picolé de Fruta", slug: "picole-de-fruta",
-    description: "Picolés refrescantes de fruta, ideais para pontos de rua e conveniência. Conteúdo demonstrativo.",
+    description: "Picolés de fruta para pontos de rua e conveniência.",
     imageUrl: "/fotos/picole-fruta.webp", featured: false,
     category: DEMO_CATEGORIES[1],
     variants: [
@@ -112,7 +112,7 @@ export const DEMO_PRODUCTS: ProductData[] = [
   },
   {
     id: 5, name: "Palito Recheado", slug: "palito-recheado",
-    description: "Palitos com cobertura e recheio para revenda premium. Conteúdo demonstrativo.",
+    description: "Palitos com cobertura e recheio.",
     imageUrl: "/fotos/palito-recheado.webp", featured: true,
     category: DEMO_CATEGORIES[2],
     variants: [
@@ -123,7 +123,7 @@ export const DEMO_PRODUCTS: ProductData[] = [
   },
   {
     id: 6, name: "Massa em Balde para Revenda", slug: "massa-balde-revenda",
-    description: "Baldes de massa para sorveterias, lanchonetes e buffets. Conteúdo demonstrativo.",
+    description: "Baldes de massa para sorveterias e lanchonetes.",
     imageUrl: "/fotos/massa-balde.webp", featured: false,
     category: DEMO_CATEGORIES[3],
     variants: [
@@ -135,7 +135,7 @@ export const DEMO_PRODUCTS: ProductData[] = [
   },
   {
     id: 7, name: "Açaí Congelado", slug: "acai-congelado",
-    description: "Açaí congelado para revenda em açaíterias e lanchonetes. Conteúdo demonstrativo.",
+    description: "Açaí congelado em balde para revenda.",
     imageUrl: "/fotos/acai.webp", featured: true,
     category: DEMO_CATEGORIES[4],
     variants: [
@@ -146,7 +146,7 @@ export const DEMO_PRODUCTS: ProductData[] = [
   },
   {
     id: 8, name: "Sobremesa Congelada", slug: "sobremesa-congelada",
-    description: "Sobremesas congeladas prontas para revenda. Conteúdo demonstrativo.",
+    description: "Sobremesas congeladas prontas para revenda.",
     imageUrl: "/fotos/sobremesa.webp", featured: false,
     category: DEMO_CATEGORIES[4],
     variants: [
