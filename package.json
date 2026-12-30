@@ -6,9 +6,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seed": "node --experimental-strip-types scripts/seed.mjs"
   },
   "dependencies": {
+    "@neon/config": "^1.20.2",
+    "@neon/env": "^2.2.3",
+    "@vercel/functions": "^4.0.9",
     "dotenv": "17.3.1",
     "drizzle-orm": "0.45.2",
     "lucide-react": "^1.96.0",
