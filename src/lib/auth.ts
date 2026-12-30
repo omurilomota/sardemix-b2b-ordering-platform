@@ -4,20 +4,23 @@ import { createHmac, timingSafeEqual } from "crypto";
 export const ADMIN_COOKIE = "sardemix_admin";
 
 function secret(): string {
-  return process.env.ADMIN_SECRET || process.env.ADMIN_PASSWORD || "sardemix-dev-secret-change-me";
+  return process.env.ADMIN_SECRET || process.env.ADMIN_PASSWORD || "";
 }
 
 export function signToken(): string {
+  const key = secret();
+  if (!key) throw new Error("ADMIN_SECRET não configurado");
   const payload = `admin:${Date.now()}`;
-  const sig = createHmac("sha256", secret()).update(payload).digest("hex");
+  const sig = createHmac("sha256", key).update(payload).digest("hex");
   return `${payload}.${sig}`;
 }
 
 export function verifyToken(token: string | undefined | null): boolean {
-  if (!token) return false;
+  const key = secret();
+  if (!key || !token) return false;
   const [payload, sig] = token.split(".");
   if (!payload || !sig) return false;
-  const expected = createHmac("sha256", secret()).update(payload).digest("hex");
+  const expected = createHmac("sha256", key).update(payload).digest("hex");
   try {
     return timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
   } catch {
@@ -31,8 +34,8 @@ export async function isAdmin(): Promise<boolean> {
 }
 
 export function checkPassword(input: string): boolean {
-  const expected = process.env.ADMIN_PASSWORD || "sardemix-admin";
-  if (input.length !== expected.length) return false;
+  const expected = process.env.ADMIN_PASSWORD || "";
+  if (!expected || input.length !== expected.length) return false;
   try {
     return timingSafeEqual(Buffer.from(input), Buffer.from(expected));
   } catch {

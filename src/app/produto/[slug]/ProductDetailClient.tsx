@@ -52,7 +52,7 @@ export function ProductDetailClient({ product }: { product: ProductData }) {
         <p className="mt-3 leading-relaxed text-forest/70">{product.description}</p>
 
         <div className="mt-6">
-          <h2 className="text-sm font-bold uppercase tracking-wide text-forest/60">Selecione o sabor</h2>
+          <h2 className="text-sm font-bold uppercase tracking-wide text-forest/60">Sabor</h2>
           <div className="mt-3 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Sabores">
             {product.variants.map((v) => (
               <button
@@ -107,14 +107,14 @@ export function ProductDetailClient({ product }: { product: ProductData }) {
           </div>
         ) : (
           <p className="mt-7 rounded-lg bg-mango/15 p-4 text-sm font-semibold text-forest">
-            Este sabor está indisponível no momento. Consulte a Sardemix pelo WhatsApp.
+            Indisponível no momento.
           </p>
         )}
 
         {added && (
           <p className="mt-4 flex items-center gap-2 rounded-lg bg-mint/50 p-4 text-sm font-semibold text-forest" role="status">
-            <Check className="h-4 w-4" /> Adicionado!{" "}
-            <Link href="/pedido" className="underline">Revisar pedido</Link>
+            <Check className="h-4 w-4" /> Adicionado ·{" "}
+            <Link href="/pedido" className="underline">Ver pedido</Link>
           </p>
         )}
 

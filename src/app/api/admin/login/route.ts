@@ -9,13 +9,14 @@ export async function POST(req: Request) {
   if (!password || !checkPassword(String(password))) {
     return NextResponse.json({ error: "Senha incorreta." }, { status: 401 });
   }
+  const isHttps = req.url.startsWith("https://") || req.headers.get("x-forwarded-proto") === "https";
   const store = await cookies();
   store.set(ADMIN_COOKIE, signToken(), {
     httpOnly: true,
     sameSite: "lax",
     path: "/",
     maxAge: 60 * 60 * 8,
-    secure: process.env.NODE_ENV === "production",
+    secure: isHttps,
   });
   return NextResponse.json({ ok: true });
 }

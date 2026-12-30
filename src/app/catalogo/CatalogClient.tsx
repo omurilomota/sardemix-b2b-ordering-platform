@@ -72,10 +72,7 @@ export function CatalogClient({
         <div className="mt-8 grid place-items-center rounded-xl border border-dashed border-forest/25 bg-white/60 px-6 py-16 text-center">
           <SearchX className="h-10 w-10 text-forest/30" />
           <h2 className="mt-4 text-xl font-bold text-forest">Nenhum produto encontrado</h2>
-          <p className="mt-2 max-w-sm text-sm text-forest/60">
-            Tente outro termo ou limpe os filtros. Se procura um sabor específico, fale com a
-            Sardemix pelo WhatsApp.
-          </p>
+          <p className="mt-2 text-sm text-forest/60">Tente outro termo ou limpe os filtros.</p>
           <button
             onClick={() => { setQuery(""); setCategory(""); setAvailability(""); }}
             className="mt-5 min-h-11 rounded-lg bg-forest px-5 py-2.5 text-sm font-bold text-cream"

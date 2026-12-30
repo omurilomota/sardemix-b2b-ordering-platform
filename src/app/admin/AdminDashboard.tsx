@@ -82,7 +82,7 @@ export function AdminDashboard() {
       body: JSON.stringify({ name: fd.get("name"), slug: fd.get("slug"), description: fd.get("description") }),
     });
     if (res.ok) { form.reset(); flash("Categoria criada."); await load(); }
-    else flash((await res.json().catch(() => ({}))).error ?? "Erro ao salvar. Verifique se o slug já existe.");
+    else flash((await res.json().catch(() => ({}))).error ?? "Erro ao salvar.");
     setBusy(false);
   }
 
@@ -107,7 +107,7 @@ export function AdminDashboard() {
       }),
     });
     if (res.ok) { form.reset(); flash("Produto criado."); await load(); }
-    else flash((await res.json().catch(() => ({}))).error ?? "Erro ao salvar. Verifique se o slug já existe.");
+    else flash((await res.json().catch(() => ({}))).error ?? "Erro ao salvar.");
     setBusy(false);
   }
 
@@ -262,7 +262,7 @@ export function AdminDashboard() {
 
       {!loading && tab === "pedidos" && (
         <div className="mt-6 space-y-3">
-          {orders.length === 0 && <p className="text-sm text-forest/60">Nenhum pedido recebido ainda. Pedidos enviados pelo WhatsApp aparecem aqui.</p>}
+          {orders.length === 0 && <p className="text-sm text-forest/60">Nenhum pedido recebido.</p>}
           {orders.map((o) => (
             <div key={o.id} className="rounded-xl border border-forest/10 bg-white p-5">
               <div className="flex flex-wrap justify-between gap-2">
@@ -282,7 +282,6 @@ export function AdminDashboard() {
       {!loading && tab === "config" && (
         <form onSubmit={saveSettings} className="mt-6 max-w-2xl rounded-xl border border-forest/10 bg-white p-6">
           <h2 className="text-lg font-bold text-forest">Informações comerciais</h2>
-          <p className="mt-1 text-sm text-forest/60">Exibidas no catálogo, pedido e contato. O WhatsApp é validado antes de salvar.</p>
           <div className="mt-4 space-y-4">
             <div><label className={labelCls} htmlFor="s-wa">WhatsApp oficial (DDD + número)</label>
               <input id="s-wa" value={settings.whatsapp_number ?? ""} onChange={(e) => setSettings({ ...settings, whatsapp_number: e.target.value })} className={inputCls} placeholder="Ex.: 5518999990000" /></div>

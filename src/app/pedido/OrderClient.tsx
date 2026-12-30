@@ -59,9 +59,7 @@ export function OrderClient({ whatsapp, deliveryInfo, commercialInfo }: { whatsa
       <div className="mt-10 grid place-items-center rounded-xl border border-dashed border-forest/25 bg-white/60 px-6 py-20 text-center">
         <ShoppingBasket className="h-12 w-12 text-forest/25" />
         <h2 className="mt-4 text-2xl font-bold text-forest">{ready ? "Seu pedido está vazio" : "Carregando seu pedido…"}</h2>
-        <p className="mt-2 max-w-sm text-sm text-forest/60">
-          Explore o catálogo, escolha sabores e apresentações e adicione os itens para montar seu pedido comercial.
-        </p>
+        <p className="mt-2 text-sm text-forest/60">Escolha os produtos no catálogo para montar seu pedido.</p>
         <Link href="/catalogo" className="mt-6 rounded-lg bg-coral px-6 py-3 font-bold text-white hover:bg-[#d14e30]">
           Ir para o catálogo
         </Link>
@@ -149,15 +147,14 @@ export function OrderClient({ whatsapp, deliveryInfo, commercialInfo }: { whatsa
           {invalidItems.length > 0 && (
             <p className="flex items-start gap-2 rounded-xl bg-mango/15 p-3 text-xs font-semibold text-forest">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-              Ajuste as quantidades destacadas (mínimo/múltiplo de embalagem) antes de enviar.
+              Ajuste as quantidades mínimas e múltiplos antes de enviar.
             </p>
           )}
 
           {!hasWhatsApp && (
             <p className="flex items-start gap-2 rounded-xl bg-mango/15 p-3 text-xs font-semibold text-forest">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-              O WhatsApp oficial ainda não foi configurado pela empresa. Você pode copiar o resumo
-              do pedido e enviar pelo canal oficial da Sardemix.
+              WhatsApp não configurado. Copie o resumo do pedido para enviar.
             </p>
           )}
 
@@ -170,18 +167,18 @@ export function OrderClient({ whatsapp, deliveryInfo, commercialInfo }: { whatsa
           </button>
           {saveState === "error" && (
             <p className="text-xs font-semibold text-coral" role="alert">
-              Não foi possível registrar o pedido no sistema. Envie o resumo pelo WhatsApp ou tente novamente.
+              Não foi possível registrar o pedido. Tente novamente.
             </p>
           )}
           {saveState === "saved" && (
             <p className="flex items-center gap-2 text-xs font-semibold text-forest" role="status">
-              <CheckCircle2 className="h-4 w-4" /> Pedido registrado. A equipe confirmará disponibilidade e condições.
+              <CheckCircle2 className="h-4 w-4" /> Pedido registrado.
             </p>
           )}
         </form>
 
         <details className="mt-5">
-          <summary className="cursor-pointer text-sm font-bold text-forest">Pré-visualizar mensagem do WhatsApp</summary>
+          <summary className="cursor-pointer text-sm font-bold text-forest">Ver mensagem</summary>
           <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded-xl bg-cream p-4 text-xs leading-relaxed text-forest">{message}</pre>
         </details>
       </aside>
