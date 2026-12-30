@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { PhotoUpload } from "./PhotoUpload";
 import {
   Check, ClipboardList, ExternalLink, Eye, EyeOff, LogOut, Package,
   Pencil, Plus, RefreshCw, Settings, Star, Tags, Trash2, X,
@@ -80,6 +81,7 @@ export function AdminDashboard() {
   const [toast, setToast] = useState("");
   const [modal, setModal] = useState<"product" | "category" | null>(null);
   const [editing, setEditing] = useState<AdminProduct | null>(null);
+  const [photoUrl, setPhotoUrl] = useState("");
 
   const flash = useCallback((text: string) => {
     setToast(text);
@@ -292,7 +294,7 @@ export function AdminDashboard() {
                 <RefreshCw className="h-5 w-5" />
               </button>
               {tab === "produtos" && (
-                <button onClick={() => { setEditing(null); setModal("product"); }} className="inline-flex h-12 items-center gap-2 rounded-xl bg-coral px-5 text-base font-bold text-white hover:bg-[#d14e30]">
+                <button onClick={() => { setEditing(null); setPhotoUrl(""); setModal("product"); }} className="inline-flex h-12 items-center gap-2 rounded-xl bg-coral px-5 text-base font-bold text-white hover:bg-[#d14e30]">
                   <Plus className="h-5 w-5" /> Novo produto
                 </button>
               )}
@@ -334,7 +336,7 @@ export function AdminDashboard() {
                         </p>
                         <div className="mt-5 flex items-center gap-2">
                           <button
-                            onClick={() => { setEditing(p); setModal("product"); }}
+                            onClick={() => { setEditing(p); setPhotoUrl(p.imageUrl ?? ""); setModal("product"); }}
                             className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-forest/20 text-sm font-bold text-forest hover:bg-cream-dark"
                           >
                             <Pencil className="h-4 w-4" /> Editar
@@ -465,8 +467,9 @@ export function AdminDashboard() {
             <Field label="Descrição">
               <textarea name="description" rows={2} defaultValue={editing?.description ?? ""} className={areaCls} />
             </Field>
-            <Field label="URL da foto">
-              <input name="imageUrl" defaultValue={editing?.imageUrl ?? ""} className={inputCls} placeholder="/fotos/pote-familiar.webp" />
+            <Field label="Foto do produto">
+              <input type="hidden" name="imageUrl" value={photoUrl} />
+              <PhotoUpload value={photoUrl} onChange={setPhotoUrl} />
             </Field>
 
             {!editing && (
